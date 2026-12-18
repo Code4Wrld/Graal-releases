@@ -96,6 +96,13 @@ nav.tabs .badge { display: inline-block; min-width: 20px; padding: 0 6px; margin
 .acc .dev .grow { flex: 1; min-width: 160px; }
 .acc button { padding: 7px 16px; font-size: 13px; }
 .acc .edit { border-top: 1px solid var(--border); margin-top: 12px; }
+textarea { width: 100%; min-height: 110px; padding: 12px 16px; border-radius: 18px; border: 1px solid var(--border); background: var(--panel-high); color: var(--text); font: inherit; resize: vertical; outline: none; }
+textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(147, 66, 255, .25); }
+.checks label { display: inline-flex; align-items: center; gap: 6px; margin: 0 14px 0 0; font-size: 14px; color: var(--text); cursor: pointer; }
+.checks input { width: 18px; height: 18px; accent-color: var(--accent); margin: 0; padding: 0; }
+.langs { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-top: 12px; }
+.langs .stat textarea { min-height: 90px; margin-top: 8px; font-size: 14px; } .langs .stat input { margin-top: 6px; font-size: 14px; }
+.ann ul { margin: 8px 0 0 18px; } .ann h3 { font-size: 16px; margin: 8px 0 0; }
 select { padding: 10px 14px; border-radius: 24px; border: 1px solid var(--border); background: var(--panel-high); color: var(--text); font: inherit; }
 @media (max-width: 640px) { th:nth-child(5), td:nth-child(5) { display: none; } header { padding: 12px 16px; } }
 </style>
@@ -103,7 +110,7 @@ select { padding: 10px 14px; border-radius: 24px; border: 1px solid var(--border
 <body>
 <header><svg class="logo" viewBox="0 0 200 200" aria-label="Graal"><defs><linearGradient id="lg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7B5CFF"/><stop offset=".55" stop-color="#C04BE0"/><stop offset="1" stop-color="#FF7A6B"/></linearGradient><linearGradient id="ln" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1A1A36"/><stop offset="1" stop-color="#0E0E1E"/></linearGradient></defs><rect width="200" height="200" rx="44" fill="url(#ln)"/><path transform="translate(100 100) scale(1.1565) translate(-90 -108)" d="M125.36 72.64 A50 50 0 1 0 140.0 108.0 L99.0 108" fill="none" stroke="url(#lg)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>Graal <span>· Console admin</span></h1><button id="logout" class="ghost hidden">Déconnexion</button></header>
 <main>
-<nav id="tabs" class="tabs hidden"><button id="t-premium" class="on">Premium<span id="t-badge" class="badge hidden"></span></button><button id="t-pay">Paiements<span id="t-paybadge" class="badge hidden"></span></button><button id="t-logs">Journaux</button></nav>
+<nav id="tabs" class="tabs hidden"><button id="t-premium" class="on">Premium<span id="t-badge" class="badge hidden"></span></button><button id="t-pay">Paiements<span id="t-paybadge" class="badge hidden"></span></button><button id="t-logs">Journaux</button><button id="t-msg">Messages</button></nav>
 
 <!-- 1. Connexion -->
 <section id="v-login" class="card narrow hidden">
@@ -174,6 +181,28 @@ select { padding: 10px 14px; border-radius: 24px; border: 1px solid var(--border
   <div id="m-pay" class="msg"></div>
 </section>
 
+<!-- 5 ter. Messages : écrits en français, traduits, puis affichés une fois par les applis dans la fenêtre des « Nouveautés » -->
+<section id="v-msg" class="hidden">
+  <div class="card">
+    <h2>Nouveau message</h2>
+    <p style="color:var(--dim);font-size:13px;margin:6px 0 0">Écrit en français, traduit ici dans les cinq autres langues, puis affiché une seule fois par chaque appli, dans sa langue, à son prochain démarrage ou dans l'heure si elle est ouverte. Jamais par-dessus une lecture. Seules les applis à partir de la version 1.1.16 lisent les messages.</p>
+    <div class="row" style="margin-top:6px;align-items:flex-end">
+      <div><label for="a-kind">Type</label><select id="a-kind"><option value="info">Information</option><option value="update">Mise à jour à installer</option></select></div>
+      <div><label for="a-below">Pour les versions avant la</label><input id="a-below" placeholder="toutes" style="width:130px" spellcheck="false" autocomplete="off"></div>
+      <div><label for="a-days">Affiché pendant</label><select id="a-days"><option value="1">1 jour</option><option value="3">3 jours</option><option value="7" selected>7 jours</option><option value="14">14 jours</option><option value="30">30 jours</option></select></div>
+    </div>
+    <label>Plateformes (aucune cochée : toutes)</label>
+    <div class="checks" id="a-platforms"><label><input type="checkbox" value="boitier">Boîtier Android</label><label><input type="checkbox" value="appletv">Apple TV</label><label><input type="checkbox" value="telephone">Téléphone et tablette</label><label><input type="checkbox" value="ordinateur">Ordinateur</label></div>
+    <label for="a-title">Titre</label><input id="a-title" maxlength="80" placeholder="Maintenance ce soir">
+    <label for="a-lines">Message, une ligne par point (12 au plus)</label><textarea id="a-lines" placeholder="Le guide des programmes sera indisponible de 2 h à 3 h.&#10;Les chaînes et les films ne sont pas touchés."></textarea>
+    <div class="row" style="margin-top:14px"><button id="a-translate">Traduire</button><span style="color:var(--dim);font-size:13px">Les traductions s'affichent en dessous : à relire, et à corriger au besoin, avant l'envoi.</span></div>
+    <div id="a-langs" class="langs hidden"></div>
+    <div id="a-sendrow" class="row hidden" style="margin-top:14px"><button id="a-send">Envoyer aux applis</button></div>
+    <div id="m-msg" class="msg"></div>
+  </div>
+  <div id="a-list"></div>
+</section>
+
 <!-- 6. Liste des journaux -->
 <section id="v-list" class="hidden">
   <div class="card">
@@ -202,12 +231,12 @@ select { padding: 10px 14px; border-radius: 24px; border: 1px solid var(--border
 // database's own rule (an admin, signed in with the 6-digit code), not this page.
 const sb = supabase.createClient('https://udvohbjcmsphasfiziys.supabase.co', 'sb_publishable_ViGObmr8lA2FdFS78wgJig_v2Spw3Zg');
 const $ = id => document.getElementById(id);
-const views = ['v-login', 'v-enroll', 'v-mfa', 'v-notadmin', 'v-premium', 'v-pay', 'v-list', 'v-log'];
+const views = ['v-login', 'v-enroll', 'v-mfa', 'v-notadmin', 'v-premium', 'v-pay', 'v-msg', 'v-list', 'v-log'];
 function show(id) {
   views.forEach(v => $(v).classList.toggle('hidden', v !== id)); $('logout').classList.toggle('hidden', id === 'v-login');
-  const signedIn = ['v-premium', 'v-pay', 'v-list', 'v-log'].includes(id);
+  const signedIn = ['v-premium', 'v-pay', 'v-msg', 'v-list', 'v-log'].includes(id);
   $('tabs').classList.toggle('hidden', !signedIn);
-  $('t-premium').classList.toggle('on', id === 'v-premium'); $('t-pay').classList.toggle('on', id === 'v-pay'); $('t-logs').classList.toggle('on', id === 'v-list' || id === 'v-log');
+  $('t-premium').classList.toggle('on', id === 'v-premium'); $('t-pay').classList.toggle('on', id === 'v-pay'); $('t-logs').classList.toggle('on', id === 'v-list' || id === 'v-log'); $('t-msg').classList.toggle('on', id === 'v-msg');
 }
 function say(id, text, kind) { $(id).textContent = text || ''; $(id).className = 'msg ' + (kind || ''); }
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -261,6 +290,7 @@ $('b-refresh').onclick = () => loadList();
 $('t-premium').onclick = () => { show('v-premium'); loadPremium(); };
 $('t-pay').onclick = () => { show('v-pay'); loadPayments(); };
 $('t-logs').onclick = () => { show('v-list'); loadList(); };
+$('t-msg').onclick = () => { show('v-msg'); loadMessages(); };
 $('b-back').onclick = () => show('v-list');
 ['c-enroll', 'c-mfa', 'pass'].forEach(id => $(id).addEventListener('keydown', e => { if (e.key === 'Enter') ({ 'c-enroll': $('b-enroll'), 'c-mfa': $('b-mfa'), pass: $('b-login') })[id].click(); }));
 
@@ -283,6 +313,70 @@ async function premium(action, body) {
   if (data && data.error) throw new Error(MESSAGES[data.error] || data.error);
   return data;
 }
+// ---- Messages: written once in French, translated by the server function, read again here, then sent.
+// Each app asks for those meant for it (language, platform, version) and shows them once. ----
+const A_LANGS = { en: 'English', es: 'Español', it: 'Italiano', pt: 'Português', de: 'Deutsch' };
+const A_PLATFORMS = { boitier: 'Boîtier Android', appletv: 'Apple TV', telephone: 'Téléphone et tablette', ordinateur: 'Ordinateur' };
+const A_ERRORS = { empty_message: 'Il faut un titre et au moins une ligne.', bad_version: 'Version invalide : des chiffres et des points, comme 1.1.16. Une mise à jour à installer vise toujours les versions avant une autre.',
+  no_translator: 'La traduction automatique n\'est pas encore branchée sur le serveur (clé de traduction manquante) : tape les traductions à la main, ou laisse vide (les applis afficheront l\'anglais, sinon le français).',
+  translator_failed: 'Le service de traduction n\'a pas répondu : réessaie, ou tape les traductions à la main.', unknown_action: 'Le serveur ne connaît pas encore les messages (fonction à déployer).' };
+const aLines = text => text.split('\n').map(l => l.trim()).filter(Boolean);
+const aFrench = () => ({ title: $('a-title').value.trim(), lines: aLines($('a-lines').value) });
+let announces = [];
+function drawTranslations(texts) {
+  $('a-langs').innerHTML = Object.entries(A_LANGS).map(([code, name]) => { const t = (texts || {})[code] || { title: '', lines: [] };
+    return `<div class="stat"><span>${name}</span><input data-lang="${code}" data-f="title" maxlength="80" value="${esc(t.title)}"><textarea data-lang="${code}" data-f="lines">${esc(t.lines.join('\n'))}</textarea></div>`; }).join('');
+  $('a-langs').classList.remove('hidden'); $('a-sendrow').classList.remove('hidden');
+}
+// The French text changed after the translation: the translations no longer say the same, asked again.
+['a-title', 'a-lines'].forEach(id => $(id).addEventListener('input', () => { $('a-langs').classList.add('hidden'); $('a-sendrow').classList.add('hidden'); }));
+$('a-kind').onchange = () => { $('a-below').placeholder = $('a-kind').value === 'update' ? 'ex. 1.1.16' : 'toutes'; };
+$('a-translate').onclick = async () => {
+  const fr = aFrench();
+  if (!fr.title || !fr.lines.length) return say('m-msg', A_ERRORS.empty_message, 'err');
+  say('m-msg', 'Traduction…'); $('a-translate').disabled = true;
+  try { drawTranslations((await premium('admin_announce_translate', fr)).texts); say('m-msg', 'Relis les traductions, puis « Envoyer aux applis ».'); }
+  catch (e) { drawTranslations(null); say('m-msg', A_ERRORS[e.message] || e.message, 'err'); }
+  $('a-translate').disabled = false;
+};
+$('a-send').onclick = async () => {
+  const texts = { fr: aFrench() };
+  for (const code of Object.keys(A_LANGS)) {
+    const get = f => $('a-langs').querySelector(`[data-lang="${code}"][data-f="${f}"]`).value;
+    texts[code] = { title: get('title').trim(), lines: aLines(get('lines')) };
+  }
+  const platforms = [...$('a-platforms').querySelectorAll('input:checked')].map(i => i.value);
+  const below = $('a-below').value.trim(), days = $('a-days').value;
+  const who = (platforms.length ? platforms.map(p => A_PLATFORMS[p]).join(', ') : 'toutes les plateformes') + (below ? `, versions avant la ${below}` : ', toutes les versions');
+  if (!confirm(`Envoyer « ${texts.fr.title} » aux applis (${who}), pendant ${days} jour${days > 1 ? 's' : ''} ?`)) return;
+  say('m-msg', 'Envoi…');
+  try {
+    await premium('admin_announce_save', { kind: $('a-kind').value, below_version: below, platforms, days, texts });
+    $('a-title').value = ''; $('a-lines').value = ''; $('a-below').value = ''; $('a-langs').classList.add('hidden'); $('a-sendrow').classList.add('hidden');
+    say('m-msg', 'Message envoyé : les applis l\'afficheront à leur prochain démarrage, ou dans l\'heure.', 'ok');
+    loadMessages(true);
+  } catch (e) { say('m-msg', A_ERRORS[e.message] || e.message, 'err'); }
+};
+async function loadMessages(quiet) {
+  if (!quiet) say('m-msg', 'Chargement…');
+  try { announces = (await premium('admin_announces')).announcements || []; if (!quiet) say('m-msg', ''); }
+  catch (e) { announces = []; say('m-msg', A_ERRORS[e.message] || e.message, 'err'); }
+  $('a-list').innerHTML = announces.map(a => {
+    const live = new Date(a.expires_at) > new Date(), fr = (a.texts || {}).fr || { title: '?', lines: [] };
+    const others = Object.entries(A_LANGS).filter(([code]) => (a.texts || {})[code]).map(([code, name]) => `<div class="stat"><span>${name}</span><b>${esc(a.texts[code].title)}</b><ul>${a.texts[code].lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul></div>`).join('');
+    return `<div class="acc ann"><div class="head"><span class="pill ${live ? 'ok' : ''}">${live ? 'En cours' : 'Terminé'}</span><span class="pill ${a.kind === 'update' ? 'warn' : ''}">${a.kind === 'update' ? 'Mise à jour' : 'Information'}</span>
+      <span style="flex:1"></span>${live ? `<button class="ghost" data-m="admin_announce_end" data-id="${a.id}">Arrêter</button>` : ''}<button class="ghost" data-m="admin_announce_delete" data-id="${a.id}">Supprimer</button></div>
+      <div class="meta">envoyé ${when(a.created_at)} · ${live ? 'jusqu\'au' : 'terminé le'} ${when(a.expires_at)} · ${a.platforms && a.platforms.length ? a.platforms.map(p => A_PLATFORMS[p] || p).join(', ') : 'toutes les plateformes'} · ${a.below_version ? 'versions avant la ' + esc(a.below_version) : 'toutes les versions'}</div>
+      <h3>${esc(fr.title)}</h3><ul>${fr.lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul>
+      ${others ? `<details style="margin-top:10px"><summary>Traductions</summary><div class="langs">${others}</div></details>` : ''}</div>`;
+  }).join('') || '<div class="card" style="color:var(--dim)">Aucun message envoyé.</div>';
+}
+$('a-list').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-m]'); if (!b) return;
+  if (b.dataset.m === 'admin_announce_delete' && !confirm('Supprimer ce message ? Les applis qui ne l\'ont pas encore affiché ne l\'afficheront plus.')) return;
+  try { await premium(b.dataset.m, { id: Number(b.dataset.id) }); loadMessages(true); } catch (err) { say('m-msg', A_ERRORS[err.message] || err.message, 'err'); }
+});
+
 async function loadPremium() {
   say('m-premium', 'Chargement…');
   try { accounts = (await premium('admin_list')).accounts || []; say('m-premium', ''); }
