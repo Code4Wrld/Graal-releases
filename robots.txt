@@ -1,0 +1,7 @@
+# graaltv.com : le site est ouvert aux moteurs de recherche et aux assistants IA, sauf la console et la page de retour de paiement.
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /merci/
+
+Sitemap: https://graaltv.com/sitemap.xml

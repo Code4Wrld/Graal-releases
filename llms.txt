@@ -1,0 +1,35 @@
+# Graal – IPTV Player
+
+> Graal est un lecteur IPTV pensé pour la télécommande : direct avec guide des programmes, films, séries, sports, recherche et favoris. Il fonctionne sur Android TV, Google TV, Fire TV, téléphones et tablettes Android, Windows et Mac, en six langues (français, anglais, espagnol, italien, portugais, allemand). Il est édité par Code4Wrld (https://code4wrld.fr).
+
+Graal est un lecteur : il ne fournit aucune chaîne ni aucun contenu. L'utilisateur y ajoute sa propre playlist (Xtream Codes, portail MAC Stalker / Ministra, ou M3U par lien ou par fichier) et ne doit l'utiliser qu'avec des contenus auxquels il a légalement accès.
+
+## Gratuit et Premium
+
+- **Gratuit**, sans limite de durée et sans publicité : direct, guide des programmes, films, séries, recherche, favoris.
+- **Premium**, en paiement unique : synchronisation entre appareils, replay, enregistrement, secours automatique, catégories intelligentes, plusieurs playlists. Formule 1 appareil ou formule Foyer (jusqu'à 5 appareils). Les prix en vigueur sont sur https://graaltv.com/.
+
+## Confidentialité
+
+- La playlist reste sur l'appareil : serveur, identifiant et mot de passe ne sont jamais envoyés à Graal.
+- Les données du compte Premium sont chiffrées sur le serveur ; l'historique synchronisé est chiffré sur l'appareil avant l'envoi.
+- Aucune publicité.
+
+## Questions fréquentes
+
+- **Graal fournit-il des chaînes ?** Non. Graal est un lecteur : vous y ajoutez la playlist de votre choix. Utilisez-le uniquement avec des contenus auxquels vous avez légalement accès.
+- **Quelles playlists sont compatibles ?** Xtream Codes (serveur, identifiant et mot de passe), portail MAC (Stalker / Ministra) et playlists M3U, par lien ou par fichier.
+- **La version gratuite est-elle limitée dans le temps ?** Non. Le direct, le guide, les films, les séries, la recherche et les favoris restent gratuits, sans limite de durée et sans publicité.
+- **Je réinitialise ma box : est-ce que je perds Premium ?** Non. Réinstallez Graal, puis Paramètres › Premium › « Je l'ai déjà » avec votre adresse e-mail et le code reçu : Premium revient tout de suite.
+- **Sur combien d'appareils puis-je utiliser Premium ?** Un appareil avec la formule 1 appareil, jusqu'à cinq avec la formule Foyer (box, téléphone, PC, Mac…). Vous pouvez remplacer un ancien appareil par un nouveau.
+- **Que deviennent mes données ?** Votre playlist reste uniquement sur votre appareil. Le serveur Graal ne garde rien en clair : votre adresse e-mail, le code et le nom de vos appareils sont chiffrés (AES-256-GCM, un vecteur aléatoire par donnée) et retrouvés par une empreinte poivrée (HMAC-SHA256, clé secrète gardée hors de la base). Votre historique synchronisé est chiffré sur votre box avant d'être envoyé. Les paiements se font sur la page sécurisée du prestataire : Graal ne voit jamais votre carte.
+
+## Pages
+
+- [Accueil et téléchargement](https://graaltv.com/)
+- [Téléchargements (GitHub)](https://github.com/Code4Wrld/Graal-releases/releases/latest)
+- [Conditions générales de vente](https://graaltv.com/cgv/)
+- [Politique de confidentialité](https://graaltv.com/confidentialite/)
+- [Mentions légales](https://graaltv.com/mentions-legales/)
+
+Contact : contact@graaltv.com

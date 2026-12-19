@@ -7,6 +7,9 @@ on:
     paths:
       - 'index.html'
       - 'lang.js'
+      - 'robots.txt'
+      - 'sitemap.xml'
+      - 'llms.txt'
       - '.htaccess'
       - 'admin/**'
       - 'apk/**'
@@ -43,7 +46,7 @@ jobs:
           DOSSIERS="admin apk cgv confidentialite data demo img mentions-legales merci"
           {
             find $DOSSIERS -type d | sort | while read -r d; do echo "-mkdir \"www/$d\""; done
-            for f in .htaccess index.html lang.js; do echo "put \"$f\" \"www/$f\""; done
+            for f in .htaccess index.html lang.js robots.txt sitemap.xml llms.txt; do echo "put \"$f\" \"www/$f\""; done
             find $DOSSIERS -type f ! -name '.*' ! -name 'README.md' | sort | while read -r f; do echo "put \"$f\" \"www/$f\""; done
           } > "$RUNNER_TEMP/envoi"
           sshpass -e sftp -o BatchMode=no -o PubkeyAuthentication=no -o PreferredAuthentications=password \
