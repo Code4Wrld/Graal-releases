@@ -102,7 +102,7 @@ textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(147, 66
 .checks input { width: 18px; height: 18px; accent-color: var(--accent); margin: 0; padding: 0; }
 .langs { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-top: 12px; }
 .langs .stat textarea { min-height: 90px; margin-top: 8px; font-size: 14px; } .langs .stat input { margin-top: 6px; font-size: 14px; }
-.ann ul { margin: 8px 0 0 18px; } .ann h3 { font-size: 16px; margin: 8px 0 0; }
+.ann ul { margin: 8px 0 0 18px; } #a-preview { margin-top: 14px; } #a-preview .acc { margin-bottom: 0; } .ann h3 { font-size: 16px; margin: 8px 0 0; }
 select { padding: 10px 14px; border-radius: 24px; border: 1px solid var(--border); background: var(--panel-high); color: var(--text); font: inherit; }
 @media (max-width: 640px) { th:nth-child(5), td:nth-child(5) { display: none; } header { padding: 12px 16px; } }
 </style>
@@ -186,6 +186,9 @@ select { padding: 10px 14px; border-radius: 24px; border: 1px solid var(--border
   <div class="card">
     <h2>Nouveau message</h2>
     <p style="color:var(--dim);font-size:13px;margin:6px 0 0">Écrit en français, traduit ici dans les cinq autres langues, puis affiché une seule fois par chaque appli, dans sa langue, à son prochain démarrage ou dans l'heure si elle est ouverte. Jamais par-dessus une lecture. Seules les applis à partir de la version 1.1.16 lisent les messages.</p>
+    <label for="a-model">Modèle</label>
+    <div class="row"><select id="a-model"><option value="">Message libre (à traduire)</option></select><button id="a-model-edit" class="ghost hidden">Modifier ce modèle</button><button id="a-model-del" class="ghost hidden">Supprimer ce modèle</button>
+      <span style="color:var(--dim);font-size:13px;flex:1;min-width:220px">Un modèle est déjà traduit dans les six langues : il n'y a qu'à remplir ses variables.</span></div>
     <div class="row" style="margin-top:6px;align-items:flex-end">
       <div><label for="a-kind">Type</label><select id="a-kind"><option value="info">Information</option><option value="update">Mise à jour à installer</option></select></div>
       <div><label for="a-below">Pour les versions avant la</label><input id="a-below" placeholder="toutes" style="width:130px" spellcheck="false" autocomplete="off"></div>
@@ -193,11 +196,16 @@ select { padding: 10px 14px; border-radius: 24px; border: 1px solid var(--border
     </div>
     <label>Plateformes (aucune cochée : toutes)</label>
     <div class="checks" id="a-platforms"><label><input type="checkbox" value="boitier">Boîtier Android</label><label><input type="checkbox" value="appletv">Apple TV</label><label><input type="checkbox" value="telephone">Téléphone et tablette</label><label><input type="checkbox" value="ordinateur">Ordinateur</label></div>
+    <div id="a-vars" class="row hidden" style="align-items:flex-end"></div>
+    <div id="a-preview" class="hidden"></div>
+    <div id="a-free">
     <label for="a-title">Titre</label><input id="a-title" maxlength="80" placeholder="Maintenance ce soir">
     <label for="a-lines">Message, une ligne par point (12 au plus)</label><textarea id="a-lines" placeholder="Le guide des programmes sera indisponible de 2 h à 3 h.&#10;Les chaînes et les films ne sont pas touchés."></textarea>
-    <div class="row" style="margin-top:14px"><button id="a-translate">Traduire</button><span style="color:var(--dim);font-size:13px">Les traductions s'affichent en dessous : à relire, et à corriger au besoin, avant l'envoi.</span></div>
+    <div class="row" style="margin-top:14px"><button id="a-translate">Traduire</button><span style="color:var(--dim);font-size:13px">Les traductions s'affichent en dessous : à relire, et à corriger au besoin, avant l'envoi. Une variable s'écrit entre accolades, comme {version}, et se garde telle quelle dans chaque langue.</span></div>
     <div id="a-langs" class="langs hidden"></div>
-    <div id="a-sendrow" class="row hidden" style="margin-top:14px"><button id="a-send">Envoyer aux applis</button></div>
+    </div>
+    <div id="a-sendrow" class="row hidden" style="margin-top:14px"><button id="a-send">Envoyer aux applis</button><span style="flex:1"></span>
+      <span id="a-keep" class="row"><input id="a-model-name" maxlength="60" placeholder="Nom du modèle" style="width:220px"><button id="a-model-save" class="ghost">Enregistrer comme modèle</button></span></div>
     <div id="m-msg" class="msg"></div>
   </div>
   <div id="a-list"></div>
@@ -328,8 +336,8 @@ function drawTranslations(texts) {
     return `<div class="stat"><span>${name}</span><input data-lang="${code}" data-f="title" maxlength="80" value="${esc(t.title)}"><textarea data-lang="${code}" data-f="lines">${esc(t.lines.join('\n'))}</textarea></div>`; }).join('');
   $('a-langs').classList.remove('hidden'); $('a-sendrow').classList.remove('hidden');
 }
-// The French text changed after the translation: the translations no longer say the same, asked again.
-['a-title', 'a-lines'].forEach(id => $(id).addEventListener('input', () => { $('a-langs').classList.add('hidden'); $('a-sendrow').classList.add('hidden'); }));
+// The French text changed after the translation: the translations may no longer say the same.
+['a-title', 'a-lines'].forEach(id => $(id).addEventListener('input', () => { if (!$('a-langs').classList.contains('hidden')) say('m-msg', 'Le texte français a changé : corrige les traductions en dessous, ou clique de nouveau sur « Traduire ».'); }));
 $('a-kind').onchange = () => { $('a-below').placeholder = $('a-kind').value === 'update' ? 'ex. 1.1.16' : 'toutes'; };
 $('a-translate').onclick = async () => {
   const fr = aFrench();
@@ -340,11 +348,9 @@ $('a-translate').onclick = async () => {
   $('a-translate').disabled = false;
 };
 $('a-send').onclick = async () => {
-  const texts = { fr: aFrench() };
-  for (const code of Object.keys(A_LANGS)) {
-    const get = f => $('a-langs').querySelector(`[data-lang="${code}"][data-f="${f}"]`).value;
-    texts[code] = { title: get('title').trim(), lines: aLines(get('lines')) };
-  }
+  const model = aModel();
+  const texts = model ? aFilled(model) : aFormTexts();
+  if (/\{[a-z_]+\}/i.test(JSON.stringify(texts))) return say('m-msg', model ? 'Remplis toutes les variables du modèle avant d\'envoyer.' : 'Ce message contient une variable entre accolades : remplace-la par sa valeur, ou enregistre-le comme modèle.', 'err');
   const platforms = [...$('a-platforms').querySelectorAll('input:checked')].map(i => i.value);
   const below = $('a-below').value.trim(), days = $('a-days').value;
   const who = (platforms.length ? platforms.map(p => A_PLATFORMS[p]).join(', ') : 'toutes les plateformes') + (below ? `, versions avant la ${below}` : ', toutes les versions');
@@ -352,12 +358,103 @@ $('a-send').onclick = async () => {
   say('m-msg', 'Envoi…');
   try {
     await premium('admin_announce_save', { kind: $('a-kind').value, below_version: below, platforms, days, texts });
-    $('a-title').value = ''; $('a-lines').value = ''; $('a-below').value = ''; $('a-langs').classList.add('hidden'); $('a-sendrow').classList.add('hidden');
+    $('a-below').value = ''; aReset();
     say('m-msg', 'Message envoyé : les applis l\'afficheront à leur prochain démarrage, ou dans l\'heure.', 'ok');
     loadMessages(true);
   } catch (e) { say('m-msg', A_ERRORS[e.message] || e.message, 'err'); }
 };
+// ---- Models: a message kept in the six languages with {variables}, translated once. Choosing one shows a
+// field per variable; the values are put in every language here, then it is sent as any message. ----
+let templates = [], editingModel = null;
+const A_LOCALES = { fr: 'fr-FR', en: 'en-GB', es: 'es-ES', it: 'it-IT', pt: 'pt-PT', de: 'de-DE' };
+const A_VARS = { version: ['Version', 'text', '1.1.16'], date: ['Date', 'date', ''], debut: ['Début', 'time', ''], fin: ['Fin', 'time', ''] };
+const aModel = () => templates.find(t => String(t.id) === $('a-model').value) || null;
+const aVarsOf = t => [...new Set(JSON.stringify(t.texts.fr).match(/\{[a-z_]+\}/gi) || [])].map(v => v.slice(1, -1));
+// A date is written in each language (« 21 décembre », « 21 dicembre »); a version or an hour is the same in all.
+function aValue(name, lang) {
+  const field = $('a-vars').querySelector(`[data-var="${name}"]`), raw = field ? field.value.trim() : '';
+  if (!raw) return null;
+  // (« 1er janvier » in French, not « 1 janvier »)
+  if (field.type === 'date' && lang === 'fr' && raw.endsWith('-01')) return '1er ' + new Intl.DateTimeFormat('fr-FR', { month: 'long', timeZone: 'UTC' }).format(new Date(raw + 'T12:00:00Z'));
+  if (field.type === 'date') return new Intl.DateTimeFormat(A_LOCALES[lang], { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(raw + 'T12:00:00Z'));
+  return raw;
+}
+function aFilled(t) {
+  const out = {};
+  for (const [lang, text] of Object.entries(t.texts)) {
+    const put = line => line.replace(/\{([a-z_]+)\}/gi, (whole, name) => aValue(name, lang) ?? whole);
+    out[lang] = { title: put(text.title), lines: text.lines.map(put) };
+  }
+  return out;
+}
+function aFormTexts() {
+  const texts = { fr: aFrench() };
+  if ($('a-langs').classList.contains('hidden')) return texts;
+  for (const code of Object.keys(A_LANGS)) {
+    const get = f => $('a-langs').querySelector(`[data-lang="${code}"][data-f="${f}"]`).value;
+    texts[code] = { title: get('title').trim(), lines: aLines(get('lines')) };
+  }
+  return texts;
+}
+function aReset() {
+  editingModel = null; $('a-title').value = ''; $('a-lines').value = ''; $('a-model-name').value = ''; $('a-model-save').textContent = 'Enregistrer comme modèle';
+  $('a-langs').classList.add('hidden'); $('a-model').value = ''; drawModel();
+}
+function drawPreview() {
+  const t = aModel(); if (!t) return;
+  const texts = aFilled(t), block = (name, x) => `<div class="stat"><span>${name}</span><b>${esc(x.title)}</b><ul>${x.lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul></div>`;
+  $('a-preview').innerHTML = `<div class="acc ann"><div class="langs" style="margin-top:0">${block('Français', texts.fr)}${Object.entries(A_LANGS).filter(([c]) => texts[c]).map(([c, name]) => block(name, texts[c])).join('')}</div></div>`;
+}
+function drawModel() {
+  const t = aModel();
+  for (const id of ['a-model-edit', 'a-model-del', 'a-vars', 'a-preview']) $(id).classList.toggle('hidden', !t);
+  $('a-free').classList.toggle('hidden', !!t); $('a-keep').classList.toggle('hidden', !!t);
+  $('a-sendrow').classList.toggle('hidden', !t && $('a-langs').classList.contains('hidden'));
+  $('a-kind').disabled = !!t;
+  if (!t) return;
+  $('a-kind').value = t.kind; $('a-kind').onchange();
+  const vars = aVarsOf(t);
+  $('a-vars').innerHTML = vars.map(v => { const [label, type, hint] = A_VARS[v] || [v, 'text', ''];
+    return `<div><label>${esc(label)}</label><input data-var="${esc(v)}" type="${type}" placeholder="${esc(hint)}" style="width:${type === 'text' ? 150 : 170}px" autocomplete="off"></div>`; }).join('');
+  $('a-vars').classList.toggle('hidden', !vars.length);
+  drawPreview();
+}
+$('a-model').onchange = () => { editingModel = null; say('m-msg', ''); drawModel(); };
+$('a-vars').addEventListener('input', e => {
+  // A version to install is for the apps before it: the target follows the variable.
+  if (e.target.dataset.var === 'version' && $('a-kind').value === 'update') $('a-below').value = e.target.value.trim();
+  drawPreview();
+});
+// « Modifier ce modèle »: its texts go in the free form, corrected there, then saved over it.
+$('a-model-edit').onclick = () => {
+  const t = aModel(); if (!t) return;
+  $('a-model').value = ''; drawModel(); editingModel = t.id;
+  $('a-kind').value = t.kind; $('a-kind').onchange(); $('a-title').value = t.texts.fr.title; $('a-lines').value = t.texts.fr.lines.join('\n');
+  drawTranslations(t.texts); $('a-model-name').value = t.name; $('a-model-save').textContent = 'Enregistrer le modèle';
+  say('m-msg', `Modification du modèle « ${t.name} » : corrige les textes, puis « Enregistrer le modèle ».`);
+};
+$('a-model-del').onclick = async () => {
+  const t = aModel(); if (!t || !confirm(`Supprimer le modèle « ${t.name} » ? Les messages déjà envoyés ne changent pas.`)) return;
+  try { await premium('admin_template_delete', { id: t.id }); aReset(); loadMessages(true); } catch (e) { say('m-msg', A_ERRORS[e.message] || e.message, 'err'); }
+};
+$('a-model-save').onclick = async () => {
+  const name = $('a-model-name').value.trim(), texts = aFormTexts();
+  if (!name) return say('m-msg', 'Donne un nom au modèle.', 'err');
+  try {
+    await premium('admin_template_save', { id: editingModel, name, kind: $('a-kind').value, texts });
+    say('m-msg', `Modèle « ${name} » enregistré.`, 'ok'); const kept = editingModel; aReset(); await loadMessages(true);
+    if (kept) { $('a-model').value = String(kept); drawModel(); }
+  } catch (e) { say('m-msg', A_ERRORS[e.message] || e.message, 'err'); }
+};
+
 async function loadMessages(quiet) {
+  try {
+    templates = (await premium('admin_templates')).templates || [];
+    const chosen = $('a-model').value;
+    $('a-model').innerHTML = '<option value="">Message libre (à traduire)</option>' + templates.map(t => `<option value="${t.id}">${esc(t.name)}</option>`).join('');
+    $('a-model').value = templates.some(t => String(t.id) === chosen) ? chosen : '';
+    if (!editingModel) drawModel();
+  } catch (e) { templates = []; }
   if (!quiet) say('m-msg', 'Chargement…');
   try { announces = (await premium('admin_announces')).announcements || []; if (!quiet) say('m-msg', ''); }
   catch (e) { announces = []; say('m-msg', A_ERRORS[e.message] || e.message, 'err'); }
