@@ -197,6 +197,7 @@ section { padding: 84px 0; }
 .safe { margin: 16px 0 0; color: var(--dim); font-size: 14px; display: flex; gap: 10px; align-items: flex-start; }
 .safe svg { flex: none; width: 20px; height: 20px; stroke: var(--ok, #2ECC71); fill: none; stroke-width: 2; margin-top: 2px; }
 .also { text-align: center; font-size: 20px; margin: 0 0 18px; }
+.launch-over .launch { display: none; }
 .until { text-align: center; color: var(--gold); font-weight: 700; margin: 22px 0 0; }
 @media (max-width: 860px) { .sync { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 560px) { .gains { grid-template-columns: minmax(0, 1fr); } }
@@ -463,24 +464,24 @@ header .get { padding: 9px 18px; font-size: 14px; }
 
     <div class="plans">
       <div class="plan">
-        <span class="tag" data-i="plan.launch">Offre de lancement</span>
+        <span class="tag launch" data-i="plan.launch">Offre de lancement</span>
         <h3 data-i="plan1.t">1 appareil</h3>
         <p class="devices" data-i="plan1.d">Pour votre box ou votre TV</p>
-        <div class="price"><b>12 €</b></div>
-        <p class="then" data-i="plan1.then">puis 15 € à partir du 1er janvier 2027</p>
+        <div class="price"><b data-normal="15 €">12 €</b></div>
+        <p class="then launch" data-i="plan1.then">puis 15 € à partir du 1er janvier 2027</p>
         <p class="once" data-i="plan.once">Paiement unique · à vie</p>
       </div>
       <div class="plan best">
-        <span class="tag" data-i="plan.launch">Offre de lancement</span>
+        <span class="tag launch" data-i="plan.launch">Offre de lancement</span>
         <h3 data-i="plan2.t">Foyer</h3>
         <p class="devices" data-i="plan2.d">Jusqu'à 5 appareils synchronisés : votre historique, vos reprises et vos favoris vous suivent sur chaque écran</p>
-        <div class="price"><b>20 €</b></div>
-        <p class="then" data-i="plan2.then">puis 25 € à partir du 1er janvier 2027</p>
+        <div class="price"><b data-normal="25 €">20 €</b></div>
+        <p class="then launch" data-i="plan2.then">puis 25 € à partir du 1er janvier 2027</p>
         <p class="once" data-i="plan.once">Paiement unique · à vie</p>
       </div>
     </div>
 
-    <p class="until" data-i="plan.until">Prix de lancement jusqu'au 31 décembre 2026</p>
+    <p class="until launch" data-i="plan.until">Prix de lancement jusqu'au 31 décembre 2026</p>
     <p class="how" data-ih="plan.how">Paiement unique. <b>S'achète en 2 minutes dans l'appli</b>, par PayPal ou carte bancaire : installez d'abord Graal, c'est gratuit.</p>
 
     <div class="steps">
@@ -814,6 +815,17 @@ FR['dl.version'] = 'Version {v}';
 FR['cta.for'] = 'Télécharger pour {} · gratuit';
 FR['dl.mine'] = 'Votre appareil';
 let current = 'fr', version = null;
+
+// The launch prices hold until the evening of 31 December 2026 (French time), as on the payment server:
+// from the next day the page shows the normal prices by itself and drops every mention of the launch.
+// « ?prix=apres » and « ?prix=avant » show either state, to check the page.
+const LAUNCH_END = Date.parse('2026-12-31T23:59:59+01:00');
+const asked = new URLSearchParams(location.search).get('prix');
+if (asked === 'apres' || (asked !== 'avant' && Date.now() > LAUNCH_END)) {
+  document.documentElement.classList.add('launch-over');
+  document.querySelectorAll('[data-normal]').forEach(el => { el.textContent = el.dataset.normal; });
+  [FR, ...Object.values(T)].forEach(t => { if (t['hero.from']) t['hero.from'] = t['hero.from'].replace('12', '15'); });
+}
 
 function apply(lang) {
   current = T[lang] ? lang : 'fr';
