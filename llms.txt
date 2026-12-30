@@ -7,7 +7,7 @@ Graal est un lecteur : il ne fournit aucune chaîne ni aucun contenu. L'utilisat
 ## Gratuit et Premium
 
 - **Gratuit**, sans limite de durée et sans publicité : direct, guide des programmes, films, séries, recherche, favoris.
-- **Premium**, en paiement unique : synchronisation entre appareils, replay, enregistrement, secours automatique, catégories intelligentes, plusieurs playlists. Formule 1 appareil ou formule Foyer (jusqu'à 5 appareils). Les prix en vigueur sont sur https://graaltv.com/.
+- **Premium**, en paiement unique : synchronisation entre appareils (historique des films et des séries, reprises, épisodes vus, favoris, listes, réglages), replay, enregistrement, secours automatique, catégories intelligentes, plusieurs playlists. Formule 1 appareil ou formule Foyer (jusqu'à 5 appareils). Les prix en vigueur sont sur https://graaltv.com/.
 
 ## Confidentialité
 
