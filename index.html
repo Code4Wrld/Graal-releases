@@ -156,6 +156,14 @@ select.lang { background: var(--high); color: var(--text); border: 1px solid var
 .shot.on { display: block; }
 .shot figcaption { text-align: center; color: var(--dim); margin-top: 22px; font-size: 16px; }
 
+/* Phone screens */
+.phones { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 4px 16px; scrollbar-width: thin; }
+/* Centred when they all fit, scrolled from the first one when they do not. */
+.phones > :first-child { margin-left: auto; } .phones > :last-child { margin-right: auto; }
+.phone { flex: none; width: clamp(160px, 15.5vw, 194px); margin: 0; scroll-snap-align: center; text-align: center; }
+.phone img { display: block; width: 100%; height: auto; border-radius: 26px; border: 5px solid #26223f; box-shadow: 0 18px 40px rgba(0, 0, 0, .45); }
+.phone figcaption { color: var(--dim); margin-top: 14px; font-size: 15px; }
+
 /* Sections */
 section { padding: 84px 0; }
 .head { text-align: center; max-width: 720px; margin: 0 auto 48px; }
@@ -378,6 +386,19 @@ header .get { padding: 9px 18px; font-size: 14px; }
   </div>
 </section>
 
+<section id="telephone">
+  <div class="wrap">
+    <div class="head"><h2 data-i="tel.title">Sur votre téléphone aussi</h2><p data-i="tel.sub">La même appli, pensée pour le doigt : téléphone tenu debout ou couché.</p></div>
+    <div class="phones">
+      <figure class="phone"><img src="img/tel-accueil.jpg" width="720" height="1440" loading="lazy" alt="Graal sur téléphone, écran d'accueil : matchs à la télé dans l'heure, films et séries ajoutés récemment"><figcaption data-i="tel.c1">Accueil</figcaption></figure>
+      <figure class="phone"><img src="img/tel-direct.jpg" width="720" height="1440" loading="lazy" alt="Graal sur téléphone, TV en direct : la liste des chaînes avec le programme en cours et le suivant"><figcaption data-i="tel.c2">TV en direct</figcaption></figure>
+      <figure class="phone"><img src="img/tel-films.jpg" width="720" height="1440" loading="lazy" alt="Graal sur téléphone, films : les affiches d'une catégorie avec filtres et favoris"><figcaption data-i="tel.c3">Films et séries</figcaption></figure>
+      <figure class="phone"><img src="img/tel-fiche.jpg" width="720" height="1440" loading="lazy" alt="Graal sur téléphone, fiche d'un film : année, genres, note, résumé, bouton Regarder et bande-annonce"><figcaption data-i="tel.c4">Fiches complètes</figcaption></figure>
+      <figure class="phone"><img src="img/tel-sports.jpg" width="720" height="1440" loading="lazy" alt="Graal sur téléphone, sports : les matchs de vos équipes avec l'heure et la chaîne"><figcaption data-i="tel.c5">Vos sports</figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <section id="premium">
   <div class="wrap">
     <div class="head">
@@ -539,6 +560,7 @@ header .get { padding: 9px 18px; font-size: 14px; }
 // Texts in the app's six languages; French is in the page itself. [data-i]: text, [data-ih]: text with <b>/<a>.
 const T = {
   en: {
+    'tel.title': 'On your phone too', 'tel.sub': 'The same app, designed for touch: phone held upright or sideways.', 'tel.c1': 'Home', 'tel.c2': 'Live TV', 'tel.c3': 'Movies and series', 'tel.c4': 'Detailed pages', 'tel.c5': 'Your sports',
     'shots.title': 'Built for the couch', 'shots.sub': 'Big, readable and quick with the remote. Nine colour themes, shown here in “Galaxy”.', 'shots.t1': 'Live TV', 'shots.t2': 'Movies and series', 'shots.t3': 'Settings', 'shots.c1': 'Your channels with the current programme, the next one and its progress, over the video that keeps playing.', 'shots.c2': 'Each title on its own picture: genres, age rating, score, length, synopsis, then the category row.', 'shots.c3': 'Clear settings, explained on the right, and the colour theme you like best.', 'shots.note': 'Illustrations: channels, titles and pictures are replaced with neutral shapes.',
     'nav.features': 'Features', 'nav.premium': 'Premium', 'nav.download': 'Download', 'nav.faq': 'FAQ',
     'hero.chip': 'Android TV · Fire TV · Windows · Mac', 'hero.title1': 'Your quest', 'hero.title2': 'ends here.',
@@ -587,6 +609,7 @@ const T = {
     'foot.contact': 'Contact', 'foot.cgv': 'Terms of sale', 'foot.privacy': 'Privacy', 'foot.imprint': 'Legal notice', 'foot.legal': 'Graal is a media player. It does not provide, host, sell or recommend any channel, playlist or audiovisual content. Each user is solely responsible for the sources they add and must have the right to play them.',
   },
   es: {
+    'tel.title': 'También en su teléfono', 'tel.sub': 'La misma aplicación, pensada para el dedo: con el teléfono en vertical o en horizontal.', 'tel.c1': 'Inicio', 'tel.c2': 'TV en directo', 'tel.c3': 'Películas y series', 'tel.c4': 'Fichas completas', 'tel.c5': 'Sus deportes',
     'shots.title': 'Una interfaz pensada para el sofá', 'shots.sub': 'Grande, legible y rápida con el mando. Nueve temas de color, aquí «Galaxia».', 'shots.t1': 'TV en directo', 'shots.t2': 'Películas y series', 'shots.t3': 'Ajustes', 'shots.c1': 'Sus canales con el programa actual, el siguiente y su progreso, sobre el vídeo que sigue reproduciéndose.', 'shots.c2': 'Cada título sobre su propia imagen: géneros, edad, nota, duración, sinopsis y la fila de la categoría.', 'shots.c3': 'Ajustes claros, explicados a la derecha, y el tema de color que prefiera.', 'shots.note': 'Ilustraciones: los canales, títulos e imágenes se sustituyen por formas neutras.',
     'nav.features': 'Funciones', 'nav.premium': 'Premium', 'nav.download': 'Descargar', 'nav.faq': 'Preguntas',
     'hero.chip': 'Android TV · Fire TV · Windows · Mac', 'hero.title1': 'Su búsqueda', 'hero.title2': 'termina aquí.',
@@ -635,6 +658,7 @@ const T = {
     'foot.contact': 'Contacto', 'foot.cgv': 'Condiciones de venta', 'foot.privacy': 'Privacidad', 'foot.imprint': 'Aviso legal', 'foot.legal': 'Graal es un reproductor multimedia. No proporciona, aloja, vende ni recomienda ningún canal, lista ni contenido audiovisual. Cada usuario es el único responsable de las fuentes que añade y debe tener derecho a reproducirlas.',
   },
   it: {
+    'tel.title': 'Anche sul suo telefono', 'tel.sub': 'La stessa app, pensata per il tocco: telefono in verticale o in orizzontale.', 'tel.c1': 'Home', 'tel.c2': 'TV in diretta', 'tel.c3': 'Film e serie', 'tel.c4': 'Schede complete', 'tel.c5': 'I suoi sport',
     'shots.title': 'Un’interfaccia pensata per il divano', 'shots.sub': 'Grande, leggibile e veloce con il telecomando. Nove temi di colore, qui «Galassia».', 'shots.t1': 'TV in diretta', 'shots.t2': 'Film e serie', 'shots.t3': 'Impostazioni', 'shots.c1': 'I suoi canali con il programma in corso, il successivo e il suo avanzamento, sul video che continua.', 'shots.c2': 'Ogni titolo sulla propria immagine: generi, età, voto, durata, trama, poi la fila della categoria.', 'shots.c3': 'Impostazioni chiare, spiegate a destra, e il tema di colore che preferisce.', 'shots.note': 'Illustrazioni: canali, titoli e immagini sono sostituiti da forme neutre.',
     'nav.features': 'Funzioni', 'nav.premium': 'Premium', 'nav.download': 'Scarica', 'nav.faq': 'Domande',
     'hero.chip': 'Android TV · Fire TV · Windows · Mac', 'hero.title1': 'La sua ricerca', 'hero.title2': 'finisce qui.',
@@ -683,6 +707,7 @@ const T = {
     'foot.contact': 'Contatto', 'foot.cgv': 'Condizioni di vendita', 'foot.privacy': 'Privacy', 'foot.imprint': 'Note legali', 'foot.legal': "Graal è un lettore multimediale. Non fornisce, ospita, vende né consiglia alcun canale, playlist o contenuto audiovisivo. Ogni utente è l'unico responsabile delle fonti che aggiunge e deve avere il diritto di riprodurle.",
   },
   pt: {
+    'tel.title': 'Também no seu telemóvel', 'tel.sub': 'A mesma aplicação, pensada para o dedo: telemóvel na vertical ou na horizontal.', 'tel.c1': 'Início', 'tel.c2': 'TV em direto', 'tel.c3': 'Filmes e séries', 'tel.c4': 'Fichas completas', 'tel.c5': 'Os seus desportos',
     'shots.title': 'Uma interface pensada para o sofá', 'shots.sub': 'Grande, legível e rápida com o comando. Nove temas de cor, aqui «Galáxia».', 'shots.t1': 'TV em direto', 'shots.t2': 'Filmes e séries', 'shots.t3': 'Definições', 'shots.c1': 'Os seus canais com o programa atual, o seguinte e o seu progresso, sobre o vídeo que continua.', 'shots.c2': 'Cada título sobre a sua própria imagem: géneros, idade, nota, duração, sinopse e depois a fila da categoria.', 'shots.c3': 'Definições claras, explicadas à direita, e o tema de cor que preferir.', 'shots.note': 'Ilustrações: os canais, títulos e imagens são substituídos por formas neutras.',
     'nav.features': 'Funções', 'nav.premium': 'Premium', 'nav.download': 'Transferir', 'nav.faq': 'Perguntas',
     'hero.chip': 'Android TV · Fire TV · Windows · Mac', 'hero.title1': 'A sua busca', 'hero.title2': 'termina aqui.',
@@ -731,6 +756,7 @@ const T = {
     'foot.contact': 'Contacto', 'foot.cgv': 'Condições de venda', 'foot.privacy': 'Privacidade', 'foot.imprint': 'Aviso legal', 'foot.legal': 'O Graal é um leitor multimédia. Não fornece, aloja, vende nem recomenda qualquer canal, lista ou conteúdo audiovisual. Cada utilizador é o único responsável pelas fontes que adiciona e deve ter o direito de as reproduzir.',
   },
   de: {
+    'tel.title': 'Auch auf Ihrem Handy', 'tel.sub': 'Dieselbe App, für den Finger gedacht: Handy hochkant oder quer.', 'tel.c1': 'Startseite', 'tel.c2': 'Live-TV', 'tel.c3': 'Filme und Serien', 'tel.c4': 'Ausführliche Seiten', 'tel.c5': 'Ihr Sport',
     'shots.title': 'Gemacht fürs Sofa', 'shots.sub': 'Groß, gut lesbar und schnell mit der Fernbedienung. Neun Farbdesigns, hier „Galaxie“.', 'shots.t1': 'Live-TV', 'shots.t2': 'Filme und Serien', 'shots.t3': 'Einstellungen', 'shots.c1': 'Ihre Sender mit laufender und nächster Sendung samt Fortschritt, über dem Video, das weiterläuft.', 'shots.c2': 'Jeder Titel auf seinem eigenen Bild: Genres, Altersfreigabe, Bewertung, Dauer, Inhalt, dann die Reihe der Kategorie.', 'shots.c3': 'Klare Einstellungen, rechts erklärt, und das Farbdesign, das Ihnen gefällt.', 'shots.note': 'Illustrationen: Sender, Titel und Bilder sind durch neutrale Formen ersetzt.',
     'nav.features': 'Funktionen', 'nav.premium': 'Premium', 'nav.download': 'Download', 'nav.faq': 'Fragen',
     'hero.chip': 'Android TV · Fire TV · Windows · Mac', 'hero.title1': 'Ihre Suche', 'hero.title2': 'endet hier.',
