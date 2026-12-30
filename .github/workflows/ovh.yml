@@ -42,7 +42,7 @@ jobs:
           set -eu
           command -v sshpass >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq sshpass; }
           # La clé publique du serveur d'OVH : l'envoi est refusé si un autre serveur répond à sa place.
-          echo "ftp.cluster129.hosting.ovh.net ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPHzGPnvg+XUpaMELjQ4AIj/6pkjvvHYCUxDVpcdaC8T" > "$RUNNER_TEMP/serveur"
+          echo "ftp.cluster129.hosting.ovh.net ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBqbsprCrB0xwoOJWpFc+bVz02UeE1nZYRABtfGh2Znz" > "$RUNNER_TEMP/serveur"
           DOSSIERS="admin apk cgv confidentialite data demo img mentions-legales merci"
           {
             find $DOSSIERS -type d | sort | while read -r d; do echo "-mkdir \"www/$d\""; done
