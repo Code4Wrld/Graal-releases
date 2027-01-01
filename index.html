@@ -964,6 +964,17 @@ fetch('https://api.github.com/repos/Code4Wrld/Graal-releases/releases/latest')
     drawVersion();
   })
   .catch(() => {});
+
+// Downloads are counted (day, platform, language, version): no cookie, no identifier. Once per platform and per visit of the page.
+const COUNTED = { '.apk': 'android', '-Windows.zip': 'windows', '-macOS-arm64.dmg': 'mac-arm', '-macOS-x64.dmg': 'mac-intel' }, counted = new Set();
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-asset]'), platform = a && COUNTED[a.dataset.asset];
+  if (!platform || counted.has(platform) || !/(^|\.)graaltv\.com$/.test(location.hostname)) return;
+  counted.add(platform);
+  const lang = document.documentElement.lang;
+  fetch('https://udvohbjcmsphasfiziys.supabase.co/functions/v1/premium', { method: 'POST', mode: 'no-cors', credentials: 'omit', keepalive: true, referrerPolicy: 'no-referrer',
+    headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ action: 'download', platform, lang, version }) }).catch(() => {});
+});
 </script>
 
 <script>

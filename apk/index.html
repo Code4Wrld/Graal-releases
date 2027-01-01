@@ -32,12 +32,22 @@ if (APK_TEXTS[apkLang]) {
   document.getElementById('msg').textContent = APK_TEXTS[apkLang][0];
   document.getElementById('link').textContent = APK_TEXTS[apkLang][1];
 }
+// Counted once per visit (day, language, version): no cookie, no identifier.
+let counted = false;
+function count(version) {
+  if (counted || !/(^|\.)graaltv\.com$/.test(location.hostname)) return;
+  counted = true;
+  const platform = 'downloader', lang = document.documentElement.lang;
+  fetch('https://udvohbjcmsphasfiziys.supabase.co/functions/v1/premium', { method: 'POST', mode: 'no-cors', credentials: 'omit', keepalive: true, referrerPolicy: 'no-referrer',
+    headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ action: 'download', platform, lang, version }) }).catch(() => {});
+}
+document.getElementById('link').onclick = () => count('');
 // graaltv.com/apk, typed in Downloader on a Fire TV: straight to the newest APK.
 fetch('https://api.github.com/repos/Code4Wrld/Graal-releases/releases/latest')
   .then(r => r.ok ? r.json() : null)
   .then(rel => {
     const apk = rel && (rel.assets || []).find(a => /\.apk$/.test(a.name));
-    if (apk) { document.getElementById('link').href = apk.browser_download_url; location.replace(apk.browser_download_url); }
+    if (apk) { count(String(rel.tag_name || '').replace(/^v/, '')); document.getElementById('link').href = apk.browser_download_url; location.replace(apk.browser_download_url); }
   })
   .catch(() => {});
 </script>
