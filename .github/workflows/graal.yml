@@ -3,7 +3,8 @@
 #
 # Lance par tools/publier-version.ps1 (gh workflow run graal.yml -f tag=vX.Y.Z) une fois le tag
 # cree dans le depot du code, avec les nouveautes dans sa Release. Il construit en parallele
-# l'APK (Android, Fire TV), le zip Windows et les deux .dmg (Mac Apple Silicon et Intel), et
+# l'APK (Android, Fire TV), le zip Windows, les deux .dmg (Mac Apple Silicon et Intel) et les
+# paquets Linux (.deb et .tar.gz, x64 et arm64), et
 # chaque fichier est publie des qu'il est pret : la Release parait avec l'APK, le zip et les
 # .dmg s'y ajoutent ensuite. Une appli ne voit une version qu'une fois le fichier de sa
 # plateforme dedans (Updates.kt).
@@ -29,6 +30,14 @@ on:
         description: "Publier la Release (sinon : fichiers dans les artefacts seulement)"
         type: boolean
         default: true
+      seulement:
+        description: "linux : ajoute les seuls paquets Linux a une version deja publiee"
+        type: choice
+        options: [toutes, linux]
+        default: toutes
+      ref_linux:
+        description: "Autre tag ou commit du code pour Linux (vide : le tag de la version)"
+        default: ""
 
 permissions:
   contents: write
@@ -38,6 +47,7 @@ env:
 
 jobs:
   android:
+    if: inputs.seulement != 'linux'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -122,6 +132,7 @@ jobs:
           gh release create "$TAG" dist/* -R "${{ github.repository }}" --title "Graal ${TAG#v}" --notes-file notes.txt --latest
 
   windows:
+    if: inputs.seulement != 'linux'
     runs-on: windows-latest
     timeout-minutes: 40
     steps:
@@ -175,6 +186,7 @@ jobs:
           gh release upload "$TAG" dist/* -R "${{ github.repository }}" --clobber
 
   mac:
+    if: inputs.seulement != 'linux'
     strategy:
       fail-fast: false
       matrix:
@@ -228,6 +240,66 @@ jobs:
         with:
           name: Graal-macOS-${{ matrix.arch }}
           path: dist/*.dmg
+      - name: Ajout a la Release
+        if: inputs.publish
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CODE_TOKEN: ${{ secrets.CODE_TOKEN }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          # The Release is created with the APK: wait for it (15 min at most).
+          for i in $(seq 1 90); do gh release view "$TAG" -R "${{ github.repository }}" > /dev/null 2>&1 && break; sleep 10; done
+          gh release upload "$TAG" dist/* -R "${{ github.repository }}" --clobber
+
+  linux:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Ubuntu 22.04, l'ancienne : ce qui y est construit tourne aussi sur les plus recentes.
+          - runner: ubuntu-22.04
+            arch: x64
+          - runner: ubuntu-22.04-arm
+            arch: arm64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 40
+    steps:
+      - name: Code de Graal (depot prive)
+        uses: actions/checkout@v5
+        with:
+          repository: ${{ env.CODE_REPO }}
+          ref: ${{ inputs.ref_linux || inputs.tag }}
+          token: ${{ secrets.CODE_TOKEN }}
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Secret Premium
+        env:
+          LICENCE: ${{ secrets.GRAAL_LICENCE_SECRET }}
+          TMDB: ${{ secrets.GRAAL_TMDB_KEY }}
+        run: |
+          # A secret pasted with a line end would break the key or the APK: kept bare.
+          LICENCE=$(printf '%s' "$LICENCE" | tr -d '\r\n'); TMDB=$(printf '%s' "$TMDB" | tr -d '\r\n')
+          if [ -z "$LICENCE" ]; then echo "::error::GRAAL_LICENCE_SECRET absent."; exit 1; fi
+          printf 'graal.licenceSecret=%s\ngraal.tmdbKey=%s\n' "$LICENCE" "$TMDB" > local.properties
+      - name: Paquets Linux (.deb et .tar.gz)
+        run: |
+          chmod +x gradlew tools/paquet-linux.sh
+          tools/paquet-linux.sh
+      - name: Essai (le .deb s'installe, le lecteur donne une image)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ./dist/*.deb xvfb ffmpeg > /dev/null
+          ffmpeg -loglevel error -f lavfi -i testsrc=size=640x360:rate=25 -t 20 -c:v libx264 -pix_fmt yuv420p "$RUNNER_TEMP/essai.ts"
+          xvfb-run -a graal --test-video "file://$RUNNER_TEMP/essai.ts" "$RUNNER_TEMP/essai.png" | tee "$RUNNER_TEMP/essai.txt"
+          grep -q '640x360' "$RUNNER_TEMP/essai.txt"
+      - uses: actions/upload-artifact@v5
+        with:
+          name: Graal-Linux-${{ matrix.arch }}
+          path: dist/*
       - name: Ajout a la Release
         if: inputs.publish
         shell: bash

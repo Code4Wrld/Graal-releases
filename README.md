@@ -2,7 +2,7 @@
 
 *Votre quête s'arrête ici.*
 
-Les versions publiées de Graal – IPTV Player, pour Fire TV, Android TV, téléphones et tablettes Android, Windows et Mac. Les applis installées consultent ce dépôt pour se mettre à jour toutes seules.
+Les versions publiées de Graal – IPTV Player, pour Fire TV, Android TV, téléphones et tablettes Android, Windows, Mac et Linux. Les applis installées consultent ce dépôt pour se mettre à jour toutes seules.
 
 ## Télécharger
 
@@ -14,10 +14,12 @@ Dans [Releases](https://github.com/Code4Wrld/Graal-releases/releases/latest) :
 | PC Windows | `Graal-x.y.z-Windows.zip` (décompresser, lancer `Graal.exe`) |
 | Mac (puce Apple) | `Graal-x.y.z-macOS-arm64.dmg` |
 | Mac (Intel) | `Graal-x.y.z-macOS-x64.dmg` |
+| Linux : Ubuntu, Mint, Debian | `Graal-x.y.z-Linux-x64.deb` (ARM : `-arm64.deb`), VLC s'installe avec |
+| Linux : autres distributions | `Graal-x.y.z-Linux-x64.tar.gz` (ARM : `-arm64.tar.gz`) : installer VLC, décompresser, lancer `installer.sh` |
 
 ## Contenu du dépôt
 
-- `.github/workflows/graal.yml` : construit et publie chaque version (APK, Windows, Mac).
+- `.github/workflows/graal.yml` : construit et publie chaque version (APK, Windows, Mac, Linux).
 - `.github/workflows/ovh.yml` : envoie le site graaltv.com sur son hébergement à chaque modification.
 - `data/` : les réglages des pages Sports et des thèmes, lus par les applis.
 - `admin/` : la console des journaux de diagnostic.
