@@ -15,7 +15,7 @@ Dans [Releases](https://github.com/Code4Wrld/Graal-releases/releases/latest) :
 | Mac (puce Apple) | `Graal-x.y.z-macOS-arm64.dmg` |
 | Mac (Intel) | `Graal-x.y.z-macOS-x64.dmg` |
 | Linux : Ubuntu, Mint, Debian | `Graal-x.y.z-Linux-x64.deb` (ARM : `-arm64.deb`), VLC s'installe avec |
-| Linux : autres distributions | `Graal-x.y.z-Linux-x64.tar.gz` (ARM : `-arm64.tar.gz`) : installer VLC, décompresser, lancer `installer.sh` |
+| Linux : autres distributions | `Graal-x.y.z-Linux-x64.tar.gz` (ARM : `-arm64.tar.gz`) : décompresser, lancer `installer.sh` (moteur vidéo compris) |
 
 ## Contenu du dépôt
 

@@ -296,6 +296,11 @@ jobs:
           ffmpeg -loglevel error -f lavfi -i testsrc=size=640x360:rate=25 -t 20 -c:v libx264 -pix_fmt yuv420p "$RUNNER_TEMP/essai.ts"
           xvfb-run -a graal --test-video "file://$RUNNER_TEMP/essai.ts" "$RUNNER_TEMP/essai.png" | tee "$RUNNER_TEMP/essai.txt"
           grep -q '640x360' "$RUNNER_TEMP/essai.txt"
+      - name: Essai (le .tar.gz donne une image sur Fedora et openSUSE, sans VLC)
+        run: |
+          if [ -x tools/ci/essai-archive-linux.sh ]; then
+            tools/ci/essai-archive-linux.sh dist/*.tar.gz "$RUNNER_TEMP/essai.ts"
+          fi
       - uses: actions/upload-artifact@v5
         with:
           name: Graal-Linux-${{ matrix.arch }}
