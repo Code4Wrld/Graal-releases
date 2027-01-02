@@ -220,6 +220,7 @@ section { padding: 84px 0; }
 .dl .card { grid-column: span 2; }
 .dl .card:nth-child(-n+2) { grid-column: span 3; }
 .dl .arm { margin-top: 12px; text-align: center; color: var(--faint); font-size: 14px; }
+.dl .vlc { line-height: 1.4; }
 .dl .arm a { color: var(--dim); display: inline-block; padding: 8px 4px; }
 .dl .card { display: flex; flex-direction: column; }
 .dl .card p { flex: 1; margin-bottom: 18px; }
@@ -591,7 +592,7 @@ header .get { padding: 9px 18px; font-size: 14px; }
       <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div><h3 data-i="dl.phone.t">Téléphone et tablette</h3><p data-i="dl.phone">Android 7 ou plus, au doigt, en portrait ou en paysage.</p><a class="btn ghost" data-asset=".apk" href="https://github.com/Code4Wrld/Graal-releases/releases/latest" data-i="dl.apk">Télécharger l'APK</a></div>
       <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 5.5l7.5-1v7H3zM12 4.2L21 3v8.5h-9zM3 12.5h7.5v7L3 18.5zM12 12.5h9V21l-9-1.2z"/></svg></div><h3>Windows</h3><p data-i="dl.win">Windows 10 ou 11, 64 bits. Au clavier et à la souris.</p><a class="btn ghost" data-asset="-Windows.zip" href="https://github.com/Code4Wrld/Graal-releases/releases/latest" data-i="dl.win.b">Télécharger pour Windows</a></div>
       <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M16 3c-1.2.1-2.6.9-3.3 2-.7.9-1.2 2.2-1 3.4 1.3.1 2.6-.7 3.4-1.7.7-1 1.1-2.2.9-3.7zM19.5 16.6c-.6 1.3-.9 1.9-1.6 3-1 1.6-2.5 3.5-4.3 3.5-1.6 0-2-1-4.2-1s-2.7 1-4.3 1C3.3 23.1 2 21.3 1 19.7c-2.6-4.3-1.8-9.6 1.3-11.6 1.1-.7 2.4-1.1 3.6-1.1 1.6 0 2.7 1 4 1 1.3 0 2-.9 4-1 1.5 0 3.1.8 4.2 2.2-3.7 2-3.1 7.3.4 8.4z" transform="translate(2 -1) scale(.9)"/></svg></div><h3>Mac</h3><p data-i="dl.mac">Apple Silicon (M1 et suivants) ou Intel.</p><a class="btn ghost" data-asset="-macOS-arm64.dmg" href="https://github.com/Code4Wrld/Graal-releases/releases/latest">Apple Silicon</a><a class="btn ghost" data-asset="-macOS-x64.dmg" href="https://github.com/Code4Wrld/Graal-releases/releases/latest">Intel</a></div>
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2.5c-2.5 0-4 1.9-4 4.4 0 2.6-.6 3.700-1.900 5.800C5 14.500 4.700 16 5 17.500M12 2.500c2.500 0 4 1.900 4 4.400 0 2.600.6 3.700 1.900 5.800 1.100 1.800 1.400 3.300 1.100 4.800"/><path d="M10.300 9.300L12 10.600l1.700-1.300L12 8.400z"/><path d="M10.400 6.300v.2M13.600 6.300v.2"/><path d="M9 20.500c1.900.9 4.100.9 6 0"/><path d="M5 17.500c-1 .7-1.700 1.400-1.500 2.100.3 1 3.700 2 4.900 1.700 1.100-.3.9-1.700.1-2.700-.9-1.100-2-2.100-3.500-1.100zM19 17.500c1 .7 1.700 1.400 1.500 2.100-.3 1-3.700 2-4.900 1.700-1.100-.3-.9-1.700-.1-2.700.9-1.100 2-2.100 3.500-1.100z"/></svg></div><h3>Linux</h3><p data-i="dl.linux">Ubuntu 22.04, Debian 12, Linux Mint 21 ou plus récents, 64 bits.</p><a class="btn ghost" data-asset="-Linux-x64.deb" href="https://github.com/Code4Wrld/Graal-releases/releases/latest">Ubuntu, Debian, Mint</a><a class="btn ghost" data-asset="-Linux-x64.tar.gz" href="https://github.com/Code4Wrld/Graal-releases/releases/latest" data-i="dl.linux.b">Autres (.tar.gz)</a><div class="arm"><span data-i="dl.linux.arm">Puce ARM :</span> <a data-asset="-Linux-arm64.deb" href="https://github.com/Code4Wrld/Graal-releases/releases/latest">.deb</a> · <a data-asset="-Linux-arm64.tar.gz" href="https://github.com/Code4Wrld/Graal-releases/releases/latest">.tar.gz</a></div></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2.5c-2.5 0-4 1.9-4 4.4 0 2.6-.6 3.700-1.900 5.800C5 14.500 4.700 16 5 17.500M12 2.500c2.500 0 4 1.900 4 4.400 0 2.600.6 3.700 1.900 5.800 1.100 1.800 1.400 3.300 1.100 4.800"/><path d="M10.300 9.300L12 10.600l1.700-1.300L12 8.400z"/><path d="M10.400 6.300v.2M13.600 6.300v.2"/><path d="M9 20.500c1.900.9 4.100.9 6 0"/><path d="M5 17.500c-1 .7-1.700 1.400-1.500 2.100.3 1 3.700 2 4.900 1.700 1.100-.3.9-1.700.1-2.700-.9-1.100-2-2.100-3.500-1.100zM19 17.500c1 .7 1.700 1.400 1.500 2.100-.3 1-3.700 2-4.900 1.700-1.100-.3-.9-1.700-.1-2.700.9-1.100 2-2.100 3.500-1.100z"/></svg></div><h3>Linux</h3><p data-i="dl.linux">Ubuntu 22.04, Debian 12, Linux Mint 21 ou plus récents, 64 bits.</p><a class="btn ghost" data-asset="-Linux-x64.deb" href="https://github.com/Code4Wrld/Graal-releases/releases/latest">Ubuntu, Debian, Mint</a><a class="btn ghost" data-asset="-Linux-x64.tar.gz" href="https://github.com/Code4Wrld/Graal-releases/releases/latest" data-i="dl.linux.b">Autres (.tar.gz)</a><div class="arm vlc" data-i="dl.linux.vlc">Avec « Autres », installez aussi VLC, le moteur vidéo : tout se regarde dans Graal.</div><div class="arm"><span data-i="dl.linux.arm">Puce ARM :</span> <a data-asset="-Linux-arm64.deb" href="https://github.com/Code4Wrld/Graal-releases/releases/latest">.deb</a> · <a data-asset="-Linux-arm64.tar.gz" href="https://github.com/Code4Wrld/Graal-releases/releases/latest">.tar.gz</a></div></div>
     </div>
 
     <div class="firetv">
@@ -684,7 +685,7 @@ const T = {
     'dl.atv': 'Android 7+ boxes and TVs: Shield, Mi Box, Chromecast with Google TV, Formuler…', 'dl.apk': 'Download the APK',
     'dl.phone.t': 'Phone and tablet', 'dl.phone': 'Android 7 or later, touch, portrait or landscape.',
     'dl.win': 'Windows 10 or 11, 64-bit. Keyboard and mouse.', 'dl.win.b': 'Download for Windows', 'dl.mac': 'Apple Silicon (M1 and later) or Intel.',
-    'dl.linux': 'Ubuntu 22.04, Debian 12, Linux Mint 21 or later, 64-bit.', 'dl.linux.b': 'Other (.tar.gz)', 'dl.linux.arm': 'ARM chip:',
+    'dl.linux': 'Ubuntu 22.04, Debian 12, Linux Mint 21 or later, 64-bit.', 'dl.linux.b': 'Other (.tar.gz)', 'dl.linux.vlc': 'With “Other”, also install VLC, the video engine: you still watch everything in Graal.', 'dl.linux.arm': 'ARM chip:',
     'ft.sub': 'With the free Downloader app, just type:',
     'ft.1': 'Install <b>Downloader</b> from the Appstore (free, orange icon).', 'ft.2': '<b>Settings › My Fire TV › About</b>: click the device name 7 times.',
     'ft.3': '<b>Developer options › Install unknown apps › Downloader</b>: on.', 'ft.4': 'In Downloader, type <b>graaltv.com/apk</b>, then <b>Install</b>.',
@@ -735,7 +736,7 @@ const T = {
     'dl.atv': 'Boxes y TV Android 7 o superior: Shield, Mi Box, Chromecast con Google TV, Formuler…', 'dl.apk': 'Descargar el APK',
     'dl.phone.t': 'Teléfono y tableta', 'dl.phone': 'Android 7 o superior, táctil, en vertical u horizontal.',
     'dl.win': 'Windows 10 u 11, 64 bits. Con teclado y ratón.', 'dl.win.b': 'Descargar para Windows', 'dl.mac': 'Apple Silicon (M1 y posteriores) o Intel.',
-    'dl.linux': 'Ubuntu 22.04, Debian 12, Linux Mint 21 o posteriores, 64 bits.', 'dl.linux.b': 'Otros (.tar.gz)', 'dl.linux.arm': 'Chip ARM:',
+    'dl.linux': 'Ubuntu 22.04, Debian 12, Linux Mint 21 o posteriores, 64 bits.', 'dl.linux.b': 'Otros (.tar.gz)', 'dl.linux.vlc': 'Con «Otros», instale también VLC, el motor de vídeo: todo se ve dentro de Graal.', 'dl.linux.arm': 'Chip ARM:',
     'ft.sub': 'Con la aplicación gratuita Downloader, escriba simplemente:',
     'ft.1': 'Instale <b>Downloader</b> desde la Appstore (gratis, icono naranja).', 'ft.2': '<b>Ajustes › Mi Fire TV › Acerca de</b>: pulse 7 veces el nombre del dispositivo.',
     'ft.3': '<b>Opciones para desarrolladores › Instalar aplicaciones desconocidas › Downloader</b>: activado.', 'ft.4': 'En Downloader, escriba <b>graaltv.com/apk</b> y luego <b>Instalar</b>.',
@@ -786,7 +787,7 @@ const T = {
     'dl.atv': 'Box e TV Android 7 o successivi: Shield, Mi Box, Chromecast con Google TV, Formuler…', 'dl.apk': 'Scarica l’APK',
     'dl.phone.t': 'Telefono e tablet', 'dl.phone': 'Android 7 o successivi, al tocco, in verticale o in orizzontale.',
     'dl.win': 'Windows 10 o 11, 64 bit. Con tastiera e mouse.', 'dl.win.b': 'Scarica per Windows', 'dl.mac': 'Apple Silicon (M1 e successivi) o Intel.',
-    'dl.linux': 'Ubuntu 22.04, Debian 12, Linux Mint 21 o successivi, 64 bit.', 'dl.linux.b': 'Altri (.tar.gz)', 'dl.linux.arm': 'Chip ARM:',
+    'dl.linux': 'Ubuntu 22.04, Debian 12, Linux Mint 21 o successivi, 64 bit.', 'dl.linux.b': 'Altri (.tar.gz)', 'dl.linux.vlc': 'Con «Altri», installi anche VLC, il motore video: si guarda tutto dentro Graal.', 'dl.linux.arm': 'Chip ARM:',
     'ft.sub': 'Con l’app gratuita Downloader, digiti semplicemente:',
     'ft.1': 'Installi <b>Downloader</b> dall’Appstore (gratis, icona arancione).', 'ft.2': '<b>Impostazioni › La mia Fire TV › Info</b>: clicchi 7 volte sul nome del dispositivo.',
     'ft.3': '<b>Opzioni sviluppatore › Installa app sconosciute › Downloader</b>: attivo.', 'ft.4': 'In Downloader, digiti <b>graaltv.com/apk</b>, poi <b>Installa</b>.',
@@ -837,7 +838,7 @@ const T = {
     'dl.atv': 'Boxes e TVs Android 7 ou superior: Shield, Mi Box, Chromecast com Google TV, Formuler…', 'dl.apk': 'Transferir o APK',
     'dl.phone.t': 'Telemóvel e tablet', 'dl.phone': 'Android 7 ou superior, tátil, na vertical ou na horizontal.',
     'dl.win': 'Windows 10 ou 11, 64 bits. Com teclado e rato.', 'dl.win.b': 'Transferir para Windows', 'dl.mac': 'Apple Silicon (M1 e seguintes) ou Intel.',
-    'dl.linux': 'Ubuntu 22.04, Debian 12, Linux Mint 21 ou mais recentes, 64 bits.', 'dl.linux.b': 'Outros (.tar.gz)', 'dl.linux.arm': 'Chip ARM:',
+    'dl.linux': 'Ubuntu 22.04, Debian 12, Linux Mint 21 ou mais recentes, 64 bits.', 'dl.linux.b': 'Outros (.tar.gz)', 'dl.linux.vlc': 'Com «Outros», instale também o VLC, o motor de vídeo: vê-se tudo dentro do Graal.', 'dl.linux.arm': 'Chip ARM:',
     'ft.sub': 'Com a aplicação gratuita Downloader, escreva simplesmente:',
     'ft.1': 'Instale o <b>Downloader</b> a partir da Appstore (grátis, ícone laranja).', 'ft.2': '<b>Definições › A minha Fire TV › Acerca de</b>: clique 7 vezes no nome do aparelho.',
     'ft.3': '<b>Opções de programador › Instalar aplicações desconhecidas › Downloader</b>: ativado.', 'ft.4': 'No Downloader, escreva <b>graaltv.com/apk</b> e depois <b>Instalar</b>.',
@@ -888,7 +889,7 @@ const T = {
     'dl.atv': 'Boxen und Fernseher ab Android 7: Shield, Mi Box, Chromecast mit Google TV, Formuler…', 'dl.apk': 'APK herunterladen',
     'dl.phone.t': 'Handy und Tablet', 'dl.phone': 'Ab Android 7, per Touch, im Hoch- oder Querformat.',
     'dl.win': 'Windows 10 oder 11, 64 Bit. Mit Tastatur und Maus.', 'dl.win.b': 'Für Windows herunterladen', 'dl.mac': 'Apple Silicon (ab M1) oder Intel.',
-    'dl.linux': 'Ubuntu 22.04, Debian 12, Linux Mint 21 oder neuer, 64 Bit.', 'dl.linux.b': 'Andere (.tar.gz)', 'dl.linux.arm': 'ARM-Chip:',
+    'dl.linux': 'Ubuntu 22.04, Debian 12, Linux Mint 21 oder neuer, 64 Bit.', 'dl.linux.b': 'Andere (.tar.gz)', 'dl.linux.vlc': 'Bei „Andere“ bitte auch VLC installieren, die Video-Engine: Sie sehen alles in Graal.', 'dl.linux.arm': 'ARM-Chip:',
     'ft.sub': 'Mit der kostenlosen App Downloader einfach eingeben:',
     'ft.1': 'Installieren Sie <b>Downloader</b> aus dem Appstore (kostenlos, orangefarbenes Symbol).', 'ft.2': '<b>Einstellungen › Meine Fire TV › Info</b>: 7-mal auf den Gerätenamen klicken.',
     'ft.3': '<b>Entwickleroptionen › Unbekannte Apps installieren › Downloader</b>: an.', 'ft.4': 'In Downloader <b>graaltv.com/apk</b> eingeben, dann <b>Installieren</b>.',
