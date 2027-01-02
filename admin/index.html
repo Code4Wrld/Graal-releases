@@ -594,7 +594,7 @@ $('v-pay').addEventListener('click', async e => {
 });
 
 // ---- Downloads from graaltv.com: totals by day, platform, language and version ----
-const D_PLATFORMS = { android: 'Android (bouton APK)', downloader: 'Page /apk (Downloader)', windows: 'Windows', 'mac-arm': 'Mac Apple Silicon', 'mac-intel': 'Mac Intel' };
+const D_PLATFORMS = { android: 'Android (bouton APK)', downloader: 'Page /apk (Downloader)', windows: 'Windows', 'mac-arm': 'Mac Apple Silicon', 'mac-intel': 'Mac Intel', linux: 'Linux', 'linux-arm': 'Linux ARM' };
 const D_LANGS = { fr: 'Français', en: 'Anglais', es: 'Espagnol', it: 'Italien', pt: 'Portugais', de: 'Allemand' };
 const dDay = n => new Date(Date.now() - n * 86400000).toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' });
 const dShort = day => day.slice(8) + '/' + day.slice(5, 7);

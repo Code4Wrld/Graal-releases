@@ -1,6 +1,6 @@
 # Graal – IPTV Player
 
-> Graal est un lecteur IPTV pensé pour la télécommande : direct avec guide des programmes, films, séries, sports, recherche et favoris. Il fonctionne sur Android TV, Google TV, Fire TV, téléphones et tablettes Android, Windows et Mac, en six langues (français, anglais, espagnol, italien, portugais, allemand). Il est édité par Code4Wrld (https://code4wrld.fr).
+> Graal est un lecteur IPTV pensé pour la télécommande : direct avec guide des programmes, films, séries, sports, recherche et favoris. Il fonctionne sur Android TV, Google TV, Fire TV, téléphones et tablettes Android, Windows, Mac et Linux, en six langues (français, anglais, espagnol, italien, portugais, allemand). Il est édité par Code4Wrld (https://code4wrld.fr).
 
 Graal est un lecteur : il ne fournit aucune chaîne ni aucun contenu. L'utilisateur y ajoute sa propre playlist (Xtream Codes, portail MAC Stalker / Ministra, ou M3U par lien ou par fichier) et ne doit l'utiliser qu'avec des contenus auxquels il a légalement accès.
 
